@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cotización de desarrollo de los módulos SEH: Contratistas, Extintores y Reglamento.">
+  <title>Lo que costaria el desarrollo — Módulos SEH</title>
+
+  <!-- Material Design for Bootstrap (MDB 5) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.3.2/mdb.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --seh-primary: #183b63;
+      --seh-accent: #2876b8;
+      --seh-ink: #263445;
+      --seh-muted: #667487;
+      --seh-line: #e5eaf0;
+      --seh-soft: #f4f7fb;
+    }
+    body { background: #eef2f6; color: var(--seh-ink); }
+    /* Identidad visual: esquinas rectas en cards, botones y componentes */
+    *, *::before, *::after { border-radius: 0 !important; }
+    .document { max-width: 1050px; margin: 36px auto; background: #fff; }
+    .hero {
+      color: #fff;
+      background: linear-gradient(120deg, #163653, #245f91);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 270px; height: 270px;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 50%;
+      right: -65px; top: -105px; box-shadow: 0 0 0 35px rgba(255,255,255,.04), 0 0 0 70px rgba(255,255,255,.03);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow { letter-spacing: .13em; text-transform: uppercase; font-size: .75rem; opacity: .78; }
+    .hero h1 { font-weight: 700; letter-spacing: -.03em; }
+    .meta-chip { display: inline-flex; gap: .5rem; align-items: center; padding: .55rem .8rem; border: 1px solid rgba(255,255,255,.24); border-radius: 8px; font-size: .88rem; margin: .25rem .25rem 0 0; }
+    .content { padding: 2.5rem 3rem 3rem; }
+    .section-title { font-weight: 700; color: var(--seh-primary); font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .7rem; }
+    .section-title .number { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 8px; background: #eaf2fa; color: var(--seh-accent); font-size: .9rem; }
+    .lead-note { background: var(--seh-soft); border-left: 4px solid var(--seh-accent); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; }
+    .price-table thead th { background: #f1f5f9; color: #526276; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; border-bottom: 0; }
+    .price-table td, .price-table th { padding: .9rem 1rem; vertical-align: middle; }
+    .price-table tbody tr:last-child td { border-bottom: 0; }
+    .amount { font-weight: 700; white-space: nowrap; color: var(--seh-primary); }
+    .module-card { border: 1px solid var(--seh-line); border-radius: 10px; padding: 1.25rem; height: 100%; }
+    .module-card h3 { font-size: 1rem; font-weight: 700; color: var(--seh-primary); margin-bottom: .35rem; }
+    .module-price { color: var(--seh-accent); font-weight: 700; font-size: 1.05rem; }
+    .module-card ul { padding-left: 1.15rem; margin: .9rem 0 0; }
+    .module-card li { padding: .2rem 0; color: #526174; font-size: .91rem; }
+    .security-card { background: #f6f9fc; border: 1px solid #dfe8f1; border-radius: 10px; padding: 1.35rem; }
+    .total-panel { background: linear-gradient(120deg, #173b60, #245f91); color: #fff; border-radius: 12px; padding: 1.5rem 1.7rem; }
+    .total-panel .total { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.04em; }
+    .small-muted { color: var(--seh-muted); font-size: .88rem; }
+    .timeline { display: flex; align-items: center; gap: 1rem; background: var(--seh-soft); padding: 1.1rem 1.25rem; border-radius: 10px; }
+    .timeline-icon { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border-radius: 50%; color: var(--seh-accent); background: #e3eef9; font-size: 1.1rem; }
+    .footer { border-top: 1px solid var(--seh-line); padding-top: 1.2rem; color: var(--seh-muted); font-size: .82rem; }
+    @media (max-width: 767.98px) {
+      .document { margin: 0; }
+      .hero { padding: 2rem 1.35rem; }
+      .content { padding: 1.6rem 1.25rem 2rem; }
+      .hero h1 { font-size: 2rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      .document { max-width: none; margin: 0; box-shadow: none !important; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .total-panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .module-card, .security-card, .timeline { break-inside: avoid; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="document shadow-3 rounded-3 overflow-hidden">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="eyebrow mb-3">Propuesta económica · SEH</div>
+        <h1 class="display-5 mb-2">Costo de desarrollo</h1>
+        <p class="fs-5 mb-4 opacity-75">Módulos de Contratistas, Extintores y Reglamento</p>
+
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">1</span> Criterio de cotización</h2>
+        <p>Esta cotización considera la implementación, corrección y finalización de los tres módulos descritos en el documento de requerimientos.</p>
+        <p class="mt-3 mb-0">Se contemplan tanto las funcionalidades operativas como los pendientes identificados, especialmente las validaciones, los permisos de acceso, la protección de documentos y la consistencia de la información.</p>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">2</span> Desglose de costos</h2>
+        <div class="table-responsive">
+          <table class="table price-table align-middle mb-0">
+            <thead><tr><th>Concepto</th><th class="text-end">Costo</th></tr></thead>
+            <tbody>
+              <tr><td>Gestión de empresas contratistas</td><td class="text-end amount">$12,000</td></tr>
+              <tr><td>Gestión de trabajadores y documentos</td><td class="text-end amount">$18,000</td></tr>
+              <tr><td>Gestión de extintores</td><td class="text-end amount">$22,000</td></tr>
+              <tr><td>Gestión de reglamentos</td><td class="text-end amount">$7,000</td></tr>
+              <tr><td>Seguridad, permisos y protección de información</td><td class="text-end amount">$25,000</td></tr>
+            </tbody>
+            <tfoot><tr class="fw-bold"><td class="pt-3">Total estimado</td><td class="text-end amount pt-3 fs-5">$84,000 MXN</td></tr></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">3</span> Alcance de los trabajos por módulo</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <article class="module-card">
+              <h3>3.1 Gestión de empresas contratistas</h3>
+              <div class="module-price">$12,000 MXN</div>
+              <ul>
+                <li>Registro, consulta, edición y eliminación de empresas.</li>
+                <li>Administración de datos de contacto y ubicación.</li>
+                <li>Visualización de ubicación mediante Google Maps.</li>
+
+                <li>Validación de formularios.</li>
+                <li>Integración del acceso al módulo desde el menú.</li>
+                <li>Restricción de operaciones según la planta correspondiente.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="module-card">
+              <h3>3.2 Gestión de trabajadores y documentos</h3>
+              <div class="module-price">$18,000 MXN</div>
+              <ul>
+                <li>Registro y administración de trabajadores por empresa.</li>
+                <li>Carga y consulta de documentos NSS, INE y DC3.</li>
+                <li>Validación de formatos y tamaños de archivos.</li>
+                <li>Visualización de documentos desde el panel de la empresa y del encargado.</li>
+                <li>Autorización y desautorización de trabajadores.</li>
+                <li>Eliminación de trabajadores con validación de propiedad.</li>
+                <li>Visualización del estado de autorización en ambos paneles.</li>
+                <li>Administración, consulta y actualización del documento SUA/Pago.</li>
+                <li>Almacenamiento privado de documentos.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="module-card">
+              <h3>3.3 Gestión de extintores</h3>
+              <div class="module-price">$22,000 MXN</div>
+              <ul>
+                <li>Registro y administración del inventario.</li>
+                <li>Listado paginado y ordenamiento.</li>
+                <li>Búsqueda por ubicación y agente extintor.</li>
+                <li>Registro de características técnicas y fechas.</li>
+                <li>Administración de tres fotografías por extintor.</li>
+                <li>Consulta del detalle y fotografías.</li>
+                <li>Registro de mantenimiento y próximas fechas.</li>
+                <li>Registro de recargas y próximas fechas.</li>
+                <li>Validación de información durante la edición.</li>
+                <li>Eliminación de registros y archivos asociados.</li>
+                <li>Protección de operaciones y rutas de acceso.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="module-card">
+              <h3>3.4 Gestión de reglamentos</h3>
+              <div class="module-price">$7,000 MXN</div>
+              <ul>
+                <li>Carga de reglamentos en formato digital.</li>
+                <li>Validación de archivos y tamaño máximo permitido.</li>
+                <li>Listado de reglamentos con versión y fecha de carga.</li>
+                <li>Consulta y visualización de documentos.</li>
+                <li>Descarga de reglamentos por empresas contratistas.</li>
+                <li>Implementación de eliminación de reglamentos.</li>
+                <li>Corrección de rutas y métodos del controlador.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">4</span> Seguridad, permisos y protección de información</h2>
+        <div class="security-card">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <div class="timeline-icon"><i class="fas fa-shield-halved"></i></div>
+            <div>
+              <h3 class="h6 fw-bold mb-1">Fortalecimiento transversal de los tres módulos</h3>
+              <div class="module-price">$25,000 MXN</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <ul class="mb-0 ps-3">
+                <li class="py-1">Revisión de permisos por rol de usuario.</li>
+                <li class="py-1">Restricción de información por empresa y planta.</li>
+                <li class="py-1">Validación de propiedad de registros.</li>
+                <li class="py-1">Protección contra acceso no autorizado a documentos.</li>
+                <li class="py-1">Validación de archivos antes de almacenarlos.</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="mb-0 ps-3">
+                <li class="py-1">Almacenamiento en disco privado y control de descargas.</li>
+                <li class="py-1">Protección de operaciones de creación, edición y eliminación.</li>
+                <li class="py-1">Revisión de integridad y consistencia de datos.</li>
+                <li class="py-1">Corrección de vulnerabilidades por acceso directo a registros (IDOR).</li>
+                <li class="py-1">Pruebas de seguridad y funcionamiento de los permisos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">5</span> Resumen económico</h2>
+        <div class="row g-3 align-items-stretch">
+          <div class="col-md-7">
+            <div class="table-responsive h-100">
+              <table class="table align-middle h-100 mb-0">
+                <tbody>
+                  <tr><td class="py-3">Desarrollo y correcciones funcionales</td><td class="text-end fw-semibold">$59,000</td></tr>
+                  <tr><td class="py-3">Seguridad y protección de información</td><td class="text-end fw-semibold">$25,000</td></tr>
+                  <tr class="fw-bold"><td class="py-3">Total</td><td class="text-end">$84,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="total-panel h-100 d-flex flex-column justify-content-center">
+              <div class="text-uppercase small opacity-75 mb-2">Inversión total estimada</div>
+              <div class="total">$84,000</div>
+              <div class="opacity-75">MXN</div>
+            </div>
+          </div>
+        </div>
+        <p class="small-muted mt-3 mb-0">Importes antes de IVA, en caso de requerir facturación.</p>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">6</span> Consideraciones y exclusiones</h2>
+        <ul class="ps-3 mb-0">
+          <li class="py-1">La cotización considera el aprovechamiento del código fuente existente.</li>
+          <li class="py-1">Los costos están sujetos a que las estructuras actuales de base de datos y funcionalidades sean técnicamente reutilizables.</li>
+          <li class="py-1">No se contempla rediseñar completamente la interfaz gráfica.</li>
+          <li class="py-1">No se incluyen licencias de software, dominio, servidor, certificados SSL ni servicios externos.</li>
+          <li class="py-1">No se contempla el desarrollo de módulos adicionales ajenos a los requerimientos descritos.</li>
+          <li class="py-1">Se considera una etapa de pruebas funcionales posterior a la implementación.</li>
+        </ul>
+      </section>
+
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">7</span> Tiempo estimado de desarrollo</h2>
+        <div class="timeline">
+          <div class="timeline-icon"><i class="far fa-calendar-check"></i></div>
+          <div>
+            <div class="fw-bold fs-5">6 a 8 semanas</div>
+            <p class="small-muted mb-0">Periodo estimado, sujeto a la revisión técnica del código existente y a la disponibilidad de los ambientes de desarrollo y pruebas.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="mb-5">
+        <h2 class="section-title"><span class="number">8</span> Comparativa de mercado: empresas y tarifas públicas</h2>
+        <p>Se consultaron empresas y directorios de desarrollo de software en México. La mayoría no publica un precio cerrado para un proyecto con este alcance; por ello, la tabla muestra únicamente tarifas que aparecen en fuentes públicas y señala cuándo es necesario solicitar una cotización formal.</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-2">
+            <thead>
+              <tr>
+                <th>Empresa / referencia</th>
+                <th>Precio público localizado</th>
+                <th>Comparación con esta propuesta</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr>
+                <td><strong>LC Developers</strong><br><small>Desarrollo Laravel y aplicaciones · CDMX</small><br><a href="https://www.lcdevelopers.com.mx/cotizador" target="_blank" rel="noopener">Consultar cotizador</a></td>
+                <td>$1,200 MXN/h de desarrollo bajo demanda.<br>$450 MXN/h de soporte.<br>La página indica precios con IVA incluido.</td>
+                <td>Los $84,000 equivalen a 70 horas de desarrollo a su tarifa publicada. No representa una propuesta formal para este alcance.</td>
+              </tr>
+              <tr>
+                <td><strong>We Are The Robots Inc</strong><br><small>Desarrollo Laravel · CDMX</small><br><a href="https://clutch.co/mx/developers/laravel" target="_blank" rel="noopener">Perfil/directorio en Clutch</a></td>
+                <td>Clutch muestra un rango de US$50–$99 por hora y proyectos desde US$10,000.</td>
+                <td>Tarifa publicada en USD. No se localizó un precio cerrado en MXN para los módulos SEH; requiere cotización directa.</td>
+              </tr>
+              <tr>
+                <td><strong>Ancient</strong><br><small>Desarrollo de software · CDMX</small><br><a href="https://clutch.co/mx/developers/laravel" target="_blank" rel="noopener">Perfil/directorio en Clutch</a></td>
+                <td>Clutch muestra un rango de US$25–$49 por hora y proyectos desde US$10,000.</td>
+                <td>Tarifa publicada en USD. No se localizó un precio cerrado en MXN para los módulos SEH; requiere cotización directa.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+
+        
+
+
+        <p class="small-muted mt-3 mb-0">Fuentes consultadas: <a href="https://www.lcdevelopers.com.mx/cotizador" target="_blank" rel="noopener">LC Developers</a>,
+           <a href="https://bitfx.mx/blog/cuanto-cuesta-software-a-la-medida-mexico.html" target="_blank" rel="noopener">BITFX</a> y <a href="https://www.4sides.com.mx/cuanto-cuesta-software-a-la-medida" target="_blank" rel="noopener">4Sides</a>. Consulta realizada en diciembre de 2026.</p>
+      </section>
+
+      <footer class="footer d-flex flex-column flex-sm-row justify-content-between gap-2">
+        <span>Proyecto SEH · Contratistas, Extintores y Reglamento</span>
+        <span>Propuesta económica en pesos mexicanos (MXN)</span>
+      </footer>
+      <div class="text-center mt-4 no-print">
+        <button class="btn btn-primary btn-rounded px-4" onclick="window.print()">
+          <i class="fas fa-print me-2"></i>Imprimir / Guardar como PDF
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.3.2/mdb.umd.min.js"></script>
+</body>
+</html>
